@@ -85,6 +85,12 @@ function studyieltsvn_dequeue_shell_theme_assets() {
 		return;
 	}
 
+	// Redux prints its theme typography inline instead of enqueuing a stylesheet.
+	$redux = class_exists( 'Redux' ) ? Redux::instance( 'buddyboss_theme_options' ) : null;
+	if ( isset( $redux->output_class ) ) {
+		remove_action( 'wp_head', array( $redux->output_class, 'output_css' ), 150 );
+	}
+
 	foreach ( array(
 		'bb_theme_block-buddypanel-style-css',
 		'buddyboss-theme-buddypress',
