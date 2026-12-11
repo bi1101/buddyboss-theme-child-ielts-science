@@ -7,7 +7,7 @@ Author URI: 	https://www.buddyboss.com/
 License: 		GNU General Public License v3 or later
 License URI: 	http://www.gnu.org/licenses/gpl-3.0.html
 Template: 		buddyboss-theme
-Version: 		1.2.3
+Version: 		1.2.4
 */
 
 /* Match the native Woo checkout action to the MUI raised-button treatment. */
@@ -18,7 +18,7 @@ Version: 		1.2.3
 	a.wp-block-button__link.add_to_cart_button
 ) {
 	--studyieltsvn-button-depth: 4px;
-	--studyieltsvn-button-face: #f8ae1a;
+	--studyieltsvn-button-face: #ffc200;
 	--studyieltsvn-button-depth-color: #ff8f00;
 	position: relative;
 	isolation: isolate;
@@ -29,7 +29,7 @@ Version: 		1.2.3
 	border-radius: 16px !important;
 	background: transparent !important;
 	box-shadow: none !important;
-	color: #fff !important;
+	color: #212121 !important;
 	font-family: Linotte, Arial, sans-serif !important;
 	font-size: 15px !important;
 	font-weight: 500 !important;
@@ -141,7 +141,7 @@ Version: 		1.2.3
 	.single_add_to_cart_button,
 	a.wp-block-button__link.add_to_cart_button
 ):focus-visible {
-	outline: 3px solid #f8ae1a !important;
+	outline: 3px solid #ffc200 !important;
 	outline-offset: 3px;
 }
 
@@ -168,7 +168,7 @@ Version: 		1.2.3
 	.wc-block-components-shipping-calculator-address__button
 ) {
 	border-radius: 16px !important;
-	background: #ff0000 !important;
+	background: #1db0f6 !important;
 	color: #ffffff !important;
 	font-family: Linotte, Arial, sans-serif !important;
 }
@@ -177,7 +177,7 @@ Version: 		1.2.3
 	.wc-block-components-totals-coupon__button,
 	.wc-block-components-shipping-calculator-address__button
 ):hover {
-	background: #f10000 !important;
+	background: #0a8cc8 !important;
 }
 
 .wp-block-woocommerce-empty-cart-block > p a {
@@ -188,7 +188,7 @@ Version: 		1.2.3
 	box-sizing: border-box;
 	padding: 8px 22px;
 	border-radius: 16px;
-	background: #ff0000 !important;
+	background: #1db0f6 !important;
 	color: #ffffff !important;
 	font-family: Linotte, Arial, sans-serif !important;
 	font-weight: 500;
@@ -197,17 +197,17 @@ Version: 		1.2.3
 }
 
 .wp-block-woocommerce-empty-cart-block > p a:hover {
-	background: #f10000 !important;
+	background: #0a8cc8 !important;
 }
 
 .wp-block-woocommerce-empty-cart-block > p a:focus-visible {
-	outline: 3px solid #ff0000;
+	outline: 3px solid #1db0f6;
 	outline-offset: 3px;
 }
 
 /* The classic product button has a raw text node, so it cannot sit above pseudo-layers. */
 body.woocommerce-page .single_add_to_cart_button {
-	background: #f8ae1a !important;
+	background: #ffc200 !important;
 	box-shadow: 0 4px 0 #ff8f00 !important;
 	transform: none !important;
 	transition: transform 120ms ease-out, box-shadow 120ms ease-out !important;
@@ -234,7 +234,7 @@ body.woocommerce-page a.wp-block-button__link.add_to_cart_button {
 	align-items: center;
 	justify-content: center;
 	line-height: normal !important;
-	background: #f8ae1a !important;
+	background: #ffc200 !important;
 	box-shadow: 0 4px 0 #ff8f00 !important;
 	transform: none !important;
 	transition: transform 120ms ease-out, box-shadow 120ms ease-out !important;
