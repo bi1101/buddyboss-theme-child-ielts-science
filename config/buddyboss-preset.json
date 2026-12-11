@@ -1,5 +1,5 @@
 {
-  "accent_color": "#FF0000",
+  "accent_color": "#1DB0F6",
   "body_background": "#FFFFFF",
   "body_blocks": "#FFFFFF",
   "light_background_blocks": "#F5F5F5",
@@ -8,13 +8,13 @@
   "body_text_color": "#212121",
   "alternate_text_color": "#666666",
   "primary_button_background": {
-    "regular": "#FF0000",
-    "hover": "#F10000",
+    "regular": "#1DB0F6",
+    "hover": "#0A8CC8",
     "active": false
   },
   "primary_button_border": {
-    "regular": "#FF0000",
-    "hover": "#F10000",
+    "regular": "#1DB0F6",
+    "hover": "#0A8CC8",
     "active": false
   },
   "primary_button_text_color": {
@@ -23,13 +23,13 @@
     "active": false
   },
   "secondary_button_background": {
-    "regular": "#2C406C",
-    "hover": "#1D2747",
+    "regular": "#006891",
+    "hover": "#004A67",
     "active": false
   },
   "secondary_button_border": {
-    "regular": "#2C406C",
-    "hover": "#1D2747",
+    "regular": "#006891",
+    "hover": "#004A67",
     "active": false
   },
   "secondary_button_text_color": {
@@ -40,7 +40,7 @@
   "header_background": "#ffffff",
   "header_alternate_background": "#F5F5F5",
   "header_links": "#212121",
-  "header_links_hover": "#FF0000",
+  "header_links_hover": "#1DB0F6",
   "sidenav_background": "#ffffff",
   "sidenav_text_color": {
     "regular": "#212121",
@@ -50,16 +50,16 @@
   "sidenav_menu_background_color": {
     "regular": "#FFFFFF",
     "hover": "#F5F5F5",
-    "active": "#FF0000"
+    "active": "#1DB0F6"
   },
   "sidenav_count_text_color": {
     "regular": "#212121",
     "hover": "#FFFFFF",
-    "active": "#FF0000"
+    "active": "#1DB0F6"
   },
   "sidenav_count_background_color": {
     "regular": "#F5F5F5",
-    "hover": "#FF0000",
+    "hover": "#1DB0F6",
     "active": "#FFFFFF"
   },
   "footer_background": "#F5F5F5",
@@ -67,24 +67,24 @@
   "footer_text_color": "#212121",
   "footer_menu_link_color": {
     "regular": "#212121",
-    "hover": "#FF0000",
+    "hover": "#1DB0F6",
     "active": "#212121"
   },
   "admin_screen_bgr_color": "#FFFFFF",
   "admin_screen_txt_color": "#212121",
   "login_register_link_color": {
     "regular": "#212121",
-    "hover": "#F10000",
+    "hover": "#0A8CC8",
     "active": false
   },
   "login_register_button_background_color": {
-    "regular": "#FF0000",
-    "hover": "#F10000",
+    "regular": "#1DB0F6",
+    "hover": "#0A8CC8",
     "active": false
   },
   "login_register_button_border_color": {
-    "regular": "#FF0000",
-    "hover": "#F10000",
+    "regular": "#1DB0F6",
+    "hover": "#0A8CC8",
     "active": false
   },
   "login_register_button_text_color": {
@@ -92,14 +92,14 @@
     "hover": "#FFFFFF",
     "active": false
   },
-  "label_background_color": "#FFE7E6",
-  "label_text_color": "#FF0000",
+  "label_background_color": "#8DDBFC",
+  "label_text_color": "#004A67",
   "tooltip_background": "#212121",
   "tooltip_color": "#ffffff",
-  "default_notice_bg_color": "#03A9F4",
-  "success_notice_bg_color": "#009026",
-  "warning_notice_bg_color": "#FF5500",
-  "error_notice_bg_color": "#E41625",
+  "default_notice_bg_color": "#69DCFF",
+  "success_notice_bg_color": "#79D31A",
+  "warning_notice_bg_color": "#F78716",
+  "error_notice_bg_color": "#EF485D",
   "custom_typography": "1",
   "boss_site_title_font_family": {
     "font-family": "Baloo Bhaina",

@@ -13,14 +13,61 @@ function studyieltsvn_enqueue_child_styles() {
 }
 add_action( 'wp_enqueue_scripts', 'studyieltsvn_enqueue_child_styles', 20 );
 
-/** Apply the bundled design once; subsequent edits belong to the site owner. */
+/** Update saved colors that still match the previous preset. */
+function studyieltsvn_update_palette( array $preset ) {
+	$previous_colors = array(
+		'#1DB0F6' => '#FF0000',
+		'#0A8CC8' => '#F10000',
+		'#006891' => '#2C406C',
+		'#004A67' => '#1D2747',
+		'#8DDBFC' => '#FFE7E6',
+		'#69DCFF' => '#03A9F4',
+		'#79D31A' => '#009026',
+		'#F78716' => '#FF5500',
+		'#EF485D' => '#E41625',
+	);
+	$apply_colors = static function ( array $saved, array $defaults ) use ( &$apply_colors, $previous_colors ): array {
+		foreach ( $defaults as $key => $color ) {
+			$value = $saved[ $key ] ?? null;
+			if ( is_array( $color ) && is_array( $value ) ) {
+				$saved[ $key ] = $apply_colors( $value, $color );
+			} elseif ( is_string( $color ) && is_string( $value ) ) {
+				$previous = 'label_text_color' === $key ? '#FF0000' : ( $previous_colors[ $color ] ?? null );
+				if ( $previous === strtoupper( $value ) ) {
+					$saved[ $key ] = $color;
+				}
+			}
+		}
+		return $saved;
+	};
+
+	$options = get_option( 'buddyboss_theme_options', array() );
+	if ( ! is_array( $options ) ) {
+		return;
+	}
+	$updated = $apply_colors( $options, $preset );
+	if ( $updated !== $options ) {
+		if ( ! update_option( 'buddyboss_theme_options', $updated ) ) {
+			return;
+		}
+		delete_transient( 'buddyboss_theme_compressed_custom_css' );
+	}
+	add_option( 'studyieltsvn_palette_updated', true, '', false );
+}
+
+/** Apply the bundled design on first use and update older palette defaults. */
 function studyieltsvn_setup_design() {
-	if ( get_option( 'studyieltsvn_design_installed' ) ) {
+	$installed = get_option( 'studyieltsvn_design_installed' );
+	if ( $installed && get_option( 'studyieltsvn_palette_updated' ) ) {
 		return;
 	}
 
 	$preset = json_decode( file_get_contents( get_stylesheet_directory() . '/config/buddyboss-preset.json' ), true );
 	if ( ! is_array( $preset ) || ! post_type_exists( 'buddyboss_fonts' ) ) {
+		return;
+	}
+	if ( $installed ) {
+		studyieltsvn_update_palette( $preset );
 		return;
 	}
 
@@ -71,6 +118,7 @@ function studyieltsvn_setup_design() {
 	update_option( 'buddyboss_theme_options', array_replace_recursive( $options, $preset ) );
 	delete_transient( 'buddyboss_theme_compressed_custom_css' );
 	add_option( 'studyieltsvn_design_installed', true, '', false );
+	add_option( 'studyieltsvn_palette_updated', true, '', false );
 }
 // Run after BuddyBoss registers its Custom Fonts post type, including existing child-theme installs.
 add_action( 'init', 'studyieltsvn_setup_design', 20 );
