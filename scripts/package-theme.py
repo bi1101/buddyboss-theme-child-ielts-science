@@ -11,7 +11,7 @@ THEME = "buddyboss-theme-child"
 ARCHIVE = DIST / f"{THEME}.zip"
 EXCLUDED_DIRS = {".git", ".github", "node_modules", "tests", "test", "dist", "scripts"}
 EXCLUDED_SUFFIXES = {".map"}
-EXCLUDED_FILES = {".gitignore", "README.md", "package.json", "package-lock.json", "webpack.config.js"}
+EXCLUDED_FILES = {".git", ".gitignore", "README.md", "package.json", "package-lock.json", "webpack.config.js"}
 
 
 def files_to_package():

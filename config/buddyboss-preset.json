@@ -102,49 +102,49 @@
   "error_notice_bg_color": "#EF485D",
   "custom_typography": "1",
   "boss_site_title_font_family": {
-    "font-family": "Baloo Bhaina",
+    "font-family": "Dongle",
     "font-weight": "600",
     "google": "false",
     "font-style": "normal"
   },
   "boss_body_font_family": {
-    "font-family": "Linotte",
+    "font-family": "Dongle",
     "font-weight": "400",
     "google": "false",
     "font-style": "normal"
   },
   "boss_h1_font_options": {
-    "font-family": "Baloo Bhaina",
+    "font-family": "Dongle",
     "font-weight": "600",
     "google": "false",
     "font-style": "normal"
   },
   "boss_h2_font_options": {
-    "font-family": "Baloo Bhaina",
+    "font-family": "Dongle",
     "font-weight": "600",
     "google": "false",
     "font-style": "normal"
   },
   "boss_h3_font_options": {
-    "font-family": "Baloo Bhaina",
+    "font-family": "Dongle",
     "font-weight": "600",
     "google": "false",
     "font-style": "normal"
   },
   "boss_h4_font_options": {
-    "font-family": "Baloo Bhaina",
+    "font-family": "Dongle",
     "font-weight": "600",
     "google": "false",
     "font-style": "normal"
   },
   "boss_h5_font_options": {
-    "font-family": "Baloo Bhaina",
+    "font-family": "Dongle",
     "font-weight": "600",
     "google": "false",
     "font-style": "normal"
   },
   "boss_h6_font_options": {
-    "font-family": "Baloo Bhaina",
+    "font-family": "Dongle",
     "font-weight": "600",
     "google": "false",
     "font-style": "normal"
