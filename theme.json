@@ -25,14 +25,14 @@
 		"typography": {
 			"fontFamilies": [
 				{
-					"fontFamily": "Linotte, Arial, sans-serif",
+					"fontFamily": "Dongle, Arial, sans-serif",
 					"slug": "body",
-					"name": "Linotte"
+					"name": "Dongle"
 				},
 				{
-					"fontFamily": "Baloo Bhaina 2, Linotte, sans-serif",
+					"fontFamily": "Dongle, Arial, sans-serif",
 					"slug": "heading",
-					"name": "Baloo Bhaina 2"
+					"name": "Dongle"
 				}
 			]
 		}
@@ -43,12 +43,12 @@
 			"text": "#212121"
 		},
 		"typography": {
-			"fontFamily": "Linotte, Arial, sans-serif"
+			"fontFamily": "Dongle, Arial, sans-serif"
 		},
 		"elements": {
 			"heading": {
 				"typography": {
-					"fontFamily": "Baloo Bhaina 2, Linotte, sans-serif"
+					"fontFamily": "Dongle, Arial, sans-serif"
 				}
 			},
 			"button": {

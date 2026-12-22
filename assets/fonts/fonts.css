@@ -1,0 +1,36 @@
+/* Match the theme's x-height and baseline with Dongle’s smaller Latin glyphs. */
+@font-face {
+	font-family: "Dongle";
+	font-style: normal;
+	font-display: swap;
+	font-weight: 300;
+	src: url("./dongle/Dongle-Light.woff2") format("woff2");
+	size-adjust: 155%;
+	ascent-override: 49%;
+	descent-override: 16%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Dongle";
+	font-style: normal;
+	font-display: swap;
+	font-weight: 400;
+	src: url("./dongle/Dongle-Regular.woff2") format("woff2");
+	size-adjust: 155%;
+	ascent-override: 49%;
+	descent-override: 16%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Dongle";
+	font-style: normal;
+	font-display: swap;
+	font-weight: 700;
+	src: url("./dongle/Dongle-Bold.woff2") format("woff2");
+	size-adjust: 155%;
+	ascent-override: 49%;
+	descent-override: 16%;
+	line-gap-override: 0%;
+}

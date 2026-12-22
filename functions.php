@@ -13,6 +13,16 @@ function studyieltsvn_enqueue_child_styles() {
 }
 add_action( 'wp_enqueue_scripts', 'studyieltsvn_enqueue_child_styles', 20 );
 
+// Match the LMS font metrics when this theme runs without the shell stylesheet.
+function studyieltsvn_enqueue_fonts() {
+	if ( wp_style_is( 'ieltssci-typography' ) || wp_style_is( 'ielts-science-shell-index-css' ) ) {
+		return;
+	}
+	wp_enqueue_style( 'studyieltsvn-fonts', get_stylesheet_directory_uri() . '/assets/fonts/fonts.css', array(), wp_get_theme()->get( 'Version' ) );
+}
+add_action( 'wp_enqueue_scripts', 'studyieltsvn_enqueue_fonts', 1100 );
+add_action( 'login_enqueue_scripts', 'studyieltsvn_enqueue_fonts', 1100 );
+
 /** Update saved colors that still match the previous preset. */
 function studyieltsvn_update_palette( array $preset ) {
 	$previous_colors = array(
@@ -55,10 +65,10 @@ function studyieltsvn_update_palette( array $preset ) {
 	add_option( 'studyieltsvn_palette_updated', true, '', false );
 }
 
-/** Apply the bundled design on first use and update older palette defaults. */
+/** Apply the bundled design and migrate existing palette and typography settings. */
 function studyieltsvn_setup_design() {
 	$installed = get_option( 'studyieltsvn_design_installed' );
-	if ( $installed && get_option( 'studyieltsvn_palette_updated' ) ) {
+	if ( $installed && get_option( 'studyieltsvn_palette_updated' ) && get_option( 'studyieltsvn_dongle_installed' ) ) {
 		return;
 	}
 
@@ -66,21 +76,16 @@ function studyieltsvn_setup_design() {
 	if ( ! is_array( $preset ) || ! post_type_exists( 'buddyboss_fonts' ) ) {
 		return;
 	}
-	if ( $installed ) {
+	if ( $installed && ! get_option( 'studyieltsvn_palette_updated' ) ) {
 		studyieltsvn_update_palette( $preset );
-		return;
 	}
 
 	$families = array(
-		'Linotte' => array(
-			300 => 'linotte/Linotte-Light.woff2',
-			400 => 'linotte/Linotte-Regular.woff2',
-			600 => 'linotte/Linotte-SemiBold.woff2',
-			700 => 'linotte/Linotte-Bold.woff2',
-			900 => 'linotte/Linotte-Heavy.woff2',
+		'Dongle' => array(
+			300 => 'dongle/Dongle-Light.woff2',
+			400 => 'dongle/Dongle-Regular.woff2',
+			700 => 'dongle/Dongle-Bold.woff2',
 		),
-		// BuddyBoss emits unquoted @font-face names; a standalone digit is invalid CSS.
-		'Baloo Bhaina' => array_fill_keys( array( 400, 500, 600, 700, 800 ), 'BalooBhaina2.ttf' ),
 	);
 	foreach ( $families as $family => $files ) {
 		$existing = get_posts( array(
@@ -114,9 +119,18 @@ function studyieltsvn_setup_design() {
 	}
 
 	$options = get_option( 'buddyboss_theme_options', array() );
+	if ( $installed ) {
+		// Keep existing sizes, weights, colours and unrelated user settings.
+		$preset = array_filter( $preset, static fn( $value ) => isset( $value['font-family'] ) );
+		foreach ( $preset as $key => $font ) {
+			$preset[ $key ] = array_intersect_key( $font, array_flip( array( 'font-family', 'google' ) ) );
+		}
+		$preset['custom_typography'] = '1';
+	}
 	add_option( 'studyieltsvn_design_options_backup', $options, '', false );
 	update_option( 'buddyboss_theme_options', array_replace_recursive( $options, $preset ) );
 	delete_transient( 'buddyboss_theme_compressed_custom_css' );
+	add_option( 'studyieltsvn_dongle_installed', true, '', false );
 	add_option( 'studyieltsvn_design_installed', true, '', false );
 	add_option( 'studyieltsvn_palette_updated', true, '', false );
 }

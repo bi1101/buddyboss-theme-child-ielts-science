@@ -7,7 +7,7 @@ Author URI: 	https://www.buddyboss.com/
 License: 		GNU General Public License v3 or later
 License URI: 	http://www.gnu.org/licenses/gpl-3.0.html
 Template: 		buddyboss-theme
-Version: 		1.2.4
+Version: 		1.2.5
 */
 
 /* Match the native Woo checkout action to the MUI raised-button treatment. */
@@ -30,7 +30,7 @@ Version: 		1.2.4
 	background: transparent !important;
 	box-shadow: none !important;
 	color: #212121 !important;
-	font-family: Linotte, Arial, sans-serif !important;
+	font-family: Dongle, Arial, sans-serif !important;
 	font-size: 15px !important;
 	font-weight: 500 !important;
 	line-height: 26.25px !important;
@@ -170,7 +170,7 @@ Version: 		1.2.4
 	border-radius: 16px !important;
 	background: #1db0f6 !important;
 	color: #ffffff !important;
-	font-family: Linotte, Arial, sans-serif !important;
+	font-family: Dongle, Arial, sans-serif !important;
 }
 
 :is(
@@ -190,7 +190,7 @@ Version: 		1.2.4
 	border-radius: 16px;
 	background: #1db0f6 !important;
 	color: #ffffff !important;
-	font-family: Linotte, Arial, sans-serif !important;
+	font-family: Dongle, Arial, sans-serif !important;
 	font-weight: 500;
 	line-height: 36px !important;
 	text-decoration: none;

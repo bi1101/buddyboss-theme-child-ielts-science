@@ -5,13 +5,13 @@ This child theme is packaged as an installable WordPress theme ZIP for wp-env. I
 
 ## Design setup
 
-Install and activate the ZIP with BuddyBoss installed. On the first request with this child theme active, setup registers the bundled Linotte and Baloo Bhaina 2 fonts and applies the visual preset in `config/buddyboss-preset.json`. Installing an update over an already-active copy also runs this initial setup; no manual font upload or settings import is needed.
+Install and activate the ZIP with BuddyBoss installed. On the first request with this child theme active, setup registers the bundled Dongle fonts and applies the visual preset in `config/buddyboss-preset.json`. Installing an update over an already-active copy also runs this initial setup; no manual font upload or settings import is needed.
 
-The preset uses white page/content backgrounds, blue primary buttons, deep blue secondary buttons, and the MUI semantic colors. Body text uses Linotte; headings use Baloo Bhaina 2, named **Baloo Bhaina** in BuddyBoss because its font renderer does not support a standalone digit in an unquoted family name.
+The preset uses white page/content backgrounds, blue primary buttons, deep blue secondary buttons, and the MUI semantic colors. Body text and headings use Dongle.
 
 Only the listed visual options change. Existing font sizes, logos, menus, layouts, content, and plugin settings remain intact. Existing published Custom Fonts with the same family names are reused. Font files are served locally from this child theme, without Google Fonts requests.
 
-Initial setup runs once per site. Existing installs receive a one-time palette update that replaces saved colors matching the previous preset defaults. Custom colors, typography, and settings outside the palette are preserved. Existing BuddyBoss options are backed up in the `studyieltsvn_design_options_backup` WordPress option before the initial change. Deactivation does not restore that backup or remove fonts; keep the child theme files installed while its fonts are selected. To deliberately reapply the preset, delete the `studyieltsvn_design_installed` option with WP-CLI, then load the site with this child theme active.
+Initial setup runs once per site. Existing installs receive a one-time palette update that replaces saved colors matching the previous preset defaults. A one-time font migration updates the body, title and headings to Dongle while preserving sizes and weights. Existing BuddyBoss options are backed up in the `studyieltsvn_design_options_backup` WordPress option before the initial change. Deactivation does not restore that backup or remove fonts; keep the child theme files installed while its fonts are selected. To deliberately reapply the preset, delete the `studyieltsvn_design_installed` option with WP-CLI, then load the site with this child theme active.
 
 The preset targets BuddyBoss settings; WooCommerce Blocks and other plugins can supply their own styles. It does not recreate the MUI component system or add a dark mode.
 
@@ -46,13 +46,13 @@ Run `npm ci`, then `npm run package`. The generated artifact is `dist/buddyboss-
 Create and push a version tag:
 
 ```sh
-git tag v1.0.0
-git push origin v1.0.0
+git tag studyieltsvn-v1.2.5
+git push origin studyieltsvn-v1.2.5
 ```
 
 GitHub Actions creates `buddyboss-theme-child.zip` and its SHA-256 checksum in the release. The stable public URL is:
 
-`https://github.com/bi1101/buddyboss-theme-child-ielts-science/releases/download/studyieltsvn-v1.2.0/buddyboss-theme-child.zip`
+`https://github.com/bi1101/buddyboss-theme-child-ielts-science/releases/download/studyieltsvn-v1.2.5/buddyboss-theme-child.zip`
 
 Use it in wp-env after the parent theme is available:
 
