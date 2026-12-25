@@ -49,13 +49,13 @@ Run `npm ci`, then `npm run package`. The generated artifact is `dist/buddyboss-
 Create and push a version tag:
 
 ```sh
-git tag studyieltsvn-v1.2.5
-git push origin studyieltsvn-v1.2.5
+git tag studyieltsvn-v1.2.6
+git push origin studyieltsvn-v1.2.6
 ```
 
 GitHub Actions creates `buddyboss-theme-child.zip` and its SHA-256 checksum in the release. The stable public URL is:
 
-`https://github.com/bi1101/buddyboss-theme-child-ielts-science/releases/download/studyieltsvn-v1.2.5/buddyboss-theme-child.zip`
+`https://github.com/bi1101/buddyboss-theme-child-ielts-science/releases/download/studyieltsvn-v1.2.6/buddyboss-theme-child.zip`
 
 Use it in wp-env after the parent theme is available:
 
