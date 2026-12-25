@@ -13,6 +13,8 @@ Only the listed visual options change. Existing font sizes, logos, menus, layout
 
 Initial setup runs once per site. Existing installs receive a one-time palette update that replaces saved colors matching the previous preset defaults. A one-time font migration updates the body, title and headings to Dongle while preserving sizes and weights. Existing BuddyBoss options are backed up in the `studyieltsvn_design_options_backup` WordPress option before the initial change. Deactivation does not restore that backup or remove fonts; keep the child theme files installed while its fonts are selected. To deliberately reapply the preset, delete the `studyieltsvn_design_installed` option with WP-CLI, then load the site with this child theme active.
 
+When BuddyBoss Custom Typography is enabled, native pages and login use the families selected in Theme Options. The child theme loads its adjusted Dongle faces after BuddyBoss registers Custom Fonts. With custom typography off, the LMS public typography defaults still apply when available. React pages keep the Shell’s separate font family in either mode.
+
 The preset targets BuddyBoss settings; WooCommerce Blocks and other plugins can supply their own styles. It does not recreate the MUI component system or add a dark mode.
 
 ## Virtual checkout
@@ -33,6 +35,7 @@ Run `php -l functions.php`, `npm run package`, and `npm run validate`. On a loca
 
 ```sh
 wp eval-file wp-content/themes/buddyboss-theme-child/tests/design-setup.php
+wp eval-file wp-content/themes/buddyboss-theme-child/tests/typography.php
 ```
 
 The integration check exercises fresh font registration, palette application, backups, cache clearing, preservation of unrelated settings/font sizes, and repeated setup. It restores the site's options/font records afterward. Development tests are excluded from the release ZIP.
@@ -46,13 +49,13 @@ Run `npm ci`, then `npm run package`. The generated artifact is `dist/buddyboss-
 Create and push a version tag:
 
 ```sh
-git tag studyieltsvn-v1.2.5
-git push origin studyieltsvn-v1.2.5
+git tag studyieltsvn-v1.2.6
+git push origin studyieltsvn-v1.2.6
 ```
 
 GitHub Actions creates `buddyboss-theme-child.zip` and its SHA-256 checksum in the release. The stable public URL is:
 
-`https://github.com/bi1101/buddyboss-theme-child-ielts-science/releases/download/studyieltsvn-v1.2.5/buddyboss-theme-child.zip`
+`https://github.com/bi1101/buddyboss-theme-child-ielts-science/releases/download/studyieltsvn-v1.2.6/buddyboss-theme-child.zip`
 
 Use it in wp-env after the parent theme is available:
 

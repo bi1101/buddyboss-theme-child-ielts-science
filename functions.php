@@ -13,15 +13,27 @@ function studyieltsvn_enqueue_child_styles() {
 }
 add_action( 'wp_enqueue_scripts', 'studyieltsvn_enqueue_child_styles', 20 );
 
-// Match the LMS font metrics when this theme runs without the shell stylesheet.
+/** Let BuddyBoss choose families when the site enables custom typography. */
 function studyieltsvn_enqueue_fonts() {
-	if ( wp_style_is( 'ieltssci-typography' ) || wp_style_is( 'ielts-science-shell-index-css' ) ) {
+	if ( wp_style_is( 'ielts-science-shell-index-css' ) || apply_filters( 'ieltssci_is_shell_request', false ) ) {
 		return;
 	}
-	wp_enqueue_style( 'studyieltsvn-fonts', get_stylesheet_directory_uri() . '/assets/fonts/fonts.css', array(), wp_get_theme()->get( 'Version' ) );
+	if ( buddyboss_theme_get_option( 'custom_typography' ) ) {
+		wp_dequeue_style( 'ieltssci-typography' );
+	}
+	wp_register_style( 'studyieltsvn-fonts', get_stylesheet_directory_uri() . '/assets/fonts/fonts.css', array(), wp_get_theme()->get( 'Version' ) );
 }
 add_action( 'wp_enqueue_scripts', 'studyieltsvn_enqueue_fonts', 1100 );
 add_action( 'login_enqueue_scripts', 'studyieltsvn_enqueue_fonts', 1100 );
+
+/** BuddyBoss prints unadjusted Dongle faces at priority 10. Keep its other fonts intact. */
+function studyieltsvn_print_fonts() {
+	if ( wp_style_is( 'studyieltsvn-fonts', 'registered' ) ) {
+		wp_print_styles( array( 'studyieltsvn-fonts' ) );
+	}
+}
+add_action( 'wp_head', 'studyieltsvn_print_fonts', 11 );
+add_action( 'login_head', 'studyieltsvn_print_fonts', 11 );
 
 /** Update saved colors that still match the previous preset. */
 function studyieltsvn_update_palette( array $preset ) {
